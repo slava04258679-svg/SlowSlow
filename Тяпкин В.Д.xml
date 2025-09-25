@@ -1,0 +1,42 @@
+<!DOCTYPE timeTable [
+<!ELEMENT timeTable (complexes, lessons)>
+<!ELEMENT complexes (complex+)>
+<!ELEMENT complex (name, address)>
+<!ATTLIST complex code ID #REQUIRED>
+<!ELEMENT lessons (lesson+)>
+<!ELEMENT lesson (date, time)>
+<!ATTLIST lesson
+  no CDATA #REQUIRED
+  complex IDREF #REQUIRED>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT address (#PCDATA)>
+<!ELEMENT date (#PCDATA)>
+<!ELEMENT time (#PCDATA)>
+]>
+
+<timeTable>
+    <complexes>
+        <complex code="complex1">
+            <name>Кибер комплекс</name>
+            <address>13 Бабушкинская улица</address>
+        </complex>
+        <complex code="complex2">
+            <name>"Элизиум кибер комплекс</name>
+            <address>25 ул медведковская</address>
+        </complex>
+    </complexes>
+    <lessons>
+        <lesson no="1" complex="complex1">
+            <date>2025-09-26</date>
+            <time>09:00</time>
+        </lesson>
+        <lesson no="2" complex="complex2">
+            <date>2025-09-26</date>
+            <time>10:00</time>
+        </lesson>
+        <lesson no="3" complex="complex1">
+            <date>2025-09-27</date>
+            <time>11:00</time>
+        </lesson>
+    </lessons>
+</timeTable>
